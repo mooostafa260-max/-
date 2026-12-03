@@ -57,3 +57,41 @@ h1 { font-size: 2.6rem; font-weight: 800; margin: 8px 0 4px; text-align: center;
   display: block; width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 14px;
   background: var(--accent); color: var(--bg); font: inherit; font-weight: 800; font-size: 1.1rem; cursor: pointer;
 }
+
+/* ---- القائمة والأونلاين ---- */
+.menu { display: grid; gap: 12px; margin-top: 8px; }
+.menu button {
+  padding: 18px; border: 2px solid var(--line); border-radius: 16px; background: var(--panel);
+  color: var(--ink); font: inherit; font-size: 1.15rem; font-weight: 700; cursor: pointer;
+}
+.menu button:first-child { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.back {
+  border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 700;
+  cursor: pointer; padding: 4px 0; margin-bottom: 12px;
+}
+.lobby { display: grid; gap: 14px; }
+.lobby .again { margin-top: 0; }
+.or { text-align: center; color: var(--muted); }
+.join { display: flex; gap: 8px; }
+.join input {
+  flex: 1; min-width: 0; padding: 14px; border: 2px solid var(--line); border-radius: 14px;
+  background: var(--panel); color: var(--ink); font: inherit; font-size: 1.4rem; font-weight: 800;
+  text-align: center; letter-spacing: 0.3em; text-transform: uppercase;
+}
+.join button {
+  padding: 0 22px; border: 0; border-radius: 14px; background: var(--accent); color: var(--bg);
+  font: inherit; font-weight: 800; cursor: pointer;
+}
+.join button:disabled, .again:disabled { opacity: 0.5; cursor: default; }
+.error { color: #d6453d; text-align: center; margin: 0; font-weight: 700; }
+.notice { background: var(--panel); border: 2px solid var(--line); border-radius: 14px; padding: 16px; line-height: 1.7; }
+.roombar {
+  display: flex; justify-content: space-between; align-items: center; background: var(--panel);
+  border: 2px solid var(--line); border-radius: 14px; padding: 10px 16px; margin-bottom: 10px; color: var(--muted);
+}
+.roombar b { font-size: 1.6rem; letter-spacing: 0.25em; color: var(--ink); }
+.share { display: flex; gap: 8px; margin-bottom: 14px; }
+.share button, .share a {
+  flex: 1; text-align: center; padding: 12px; border-radius: 12px; border: 2px solid var(--accent);
+  background: transparent; color: var(--accent); font: inherit; font-weight: 800; text-decoration: none; cursor: pointer;
+}

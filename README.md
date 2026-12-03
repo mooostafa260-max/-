@@ -1,23 +1,39 @@
-# لعبة إكس أو (React + Vite)
+# لعبة إكس أو (React + Vite + Firebase)
 
-## التشغيل
-تحتاج Node.js (النسخة 18 أو أحدث) من https://nodejs.org
+فيها ثلاثة أنماط: **أونلاين** (كل لاعب على جهازه)، ضد الكمبيوتر، ونفس الجهاز.
 
+## 1) إعداد Firebase (مجاني، مرة واحدة)
+1. ادخل https://console.firebase.google.com بحساب جوجل واضغط **Add project** (تقدر تقفل Google Analytics).
+2. من القائمة اليسار: **Build → Realtime Database → Create Database**. اختر أقرب منطقة (مثلاً europe-west1) وابدأ بـ **test mode**.
+3. افتح تبويب **Rules** وضع هذا واضغط **Publish**:
+   ```json
+   {
+     "rules": {
+       "rooms": {
+         "$room": { ".read": true, ".write": true }
+       }
+     }
+   }
+   ```
+   (مناسب للتعلم واللعب مع الأصحاب. مش محمي من الغش، لو عايز حماية أقوى نضيف Authentication لاحقاً.)
+4. من **Project settings (ترس) → General → Your apps** اضغط أيقونة الويب `</>` وسجّل تطبيق باسم أي اسم، وانسخ كائن `firebaseConfig`.
+   لو ما لقيت `databaseURL` فيه، خذه من صفحة Realtime Database (الرابط اللي فوق، شكله `https://xxxx-default-rtdb.firebaseio.com`).
+5. الصق القيم في `src/firebaseConfig.js`.
+
+## 2) التشغيل
 ```bash
-npm install      # تثبيت المكتبات (مرة واحدة)
-npm run dev      # تشغيل نسخة التطوير، افتح الرابط اللي يظهر (غالباً http://localhost:5173)
-npm run build    # بناء النسخة النهائية في مجلد dist
-npm run preview  # تجربة النسخة النهائية محلياً
+npm install
+npm run dev
 ```
+افتح الرابط في متصفحين (أو متصفح وموبايل) وجرّب: واحد ينشئ غرفة والتاني يدخل بالكود.
 
-## النشر
-بعد `npm run build` ارفع محتويات مجلد `dist` على Netlify أو Cloudflare Pages أو GitHub Pages.
-(في Netlify Drop تسحب مجلد dist وتفلته في الصفحة وتاخد رابط.)
+## 3) النشر على Vercel
+ارفع التعديلات على GitHub وVercel بيعيد النشر تلقائياً، أو اكتب `npm run build` وارفع مجلد `dist`.
 
 ## هيكل المشروع
-- `index.html`        الصفحة الأساسية
-- `src/main.jsx`      نقطة البداية، بتركّب React
-- `src/App.jsx`       المكوّن الرئيسي: الحالة (useState) وأدوار اللعب (useEffect)
-- `src/components/`   مكوّنات صغيرة: Board (اللوحة) وCell (الخانة)
-- `src/logic.js`      منطق اللعبة: معرفة الفائز وحركة الكمبيوتر
-- `src/index.css`     الألوان والشكل
+- `src/App.jsx`                 القائمة الرئيسية
+- `src/components/LocalGame.jsx`  اللعب المحلي (كمبيوتر / نفس الجهاز)
+- `src/components/OnlineGame.jsx` شاشة الأونلاين (إنشاء/دخول غرفة، عرض اللعبة)
+- `src/online.js`               التعامل مع Firebase: إنشاء غرفة، دخول، لعب حركة
+- `src/firebaseConfig.js`       إعدادات Firebase بتاعتك
+- `src/logic.js`                معرفة الفائز وحركة الكمبيوتر
